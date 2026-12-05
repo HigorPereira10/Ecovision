@@ -29,8 +29,8 @@ Os diagramas e gráficos têm a versão editável em SVG ao lado do PNG.
 | `distribuicao-imagens-publicas` | Distribuição das imagens de treino das bases públicas, por classe e por domínio |
 | `curvas-treino-modelo-base` | Curvas de acurácia e de perda durante o treinamento do modelo base |
 | `distribuicao-janelas-dominio-proprio` | Janelas rotuladas no domínio próprio, por enquadramento (o enquadramento F foi retido para teste) |
-| `matriz-confusao-laboratorio` | Matriz de confusão do modelo de três classes em imagens de laboratório (300 amostras de teste) |
-| `matriz-confusao-campo` | Matriz de confusão do modelo de três classes em imagens de campo (27 amostras de teste) |
+| `matriz-confusao-laboratorio` | Matriz de confusão do modelo em produção em imagens de laboratório (300 amostras de teste); as colunas incluem a saída de estresse foliar, que nenhuma imagem pública recebeu |
+| `matriz-confusao-campo` | Matriz de confusão do modelo em produção em imagens de campo (27 amostras de teste); as colunas incluem a saída de estresse foliar, que nenhuma imagem pública recebeu |
 | `comparacao-por-dominio` | Acurácia do modelo base e do modelo ajustado em dois domínios; as barras de erro indicam o desvio padrão entre as cinco dobras da validação cruzada |
 | `matriz-confusao-dominio-proprio` | Matriz de confusão do modelo em produção no enquadramento retido; as linhas são as duas classes rotuladas e as colunas, as quatro que o modelo pode responder |
 | `comparacao-tres-quatro-classes` | Classificação das mesmas janelas pelo modelo de três classes e pelo modelo em produção |
