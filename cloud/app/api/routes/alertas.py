@@ -41,16 +41,16 @@ async def _obter_ultima_captura(sessao: AsyncSession, device_ids: list[str] | No
 def _filtro_de_posse(device_ids: list[str]):
     """Filtro dos alertas originados dos dispositivos informados. Um
     alerta aponta para um diagnóstico ou para uma leitura, e as duas
-    subconsultas cobrem os dois casos."""
+    subconsultas cobrem os dois casos. A leitura é filtrada pelo próprio
+    device_id, sem passar pela captura: as leituras de 15 minutos chegam
+    sem foto."""
     diagnosticos_do_dono = (
         select(Diagnostico.id)
         .join(RegistroImagem, Diagnostico.registro_imagem_id == RegistroImagem.id)
         .where(RegistroImagem.device_id.in_(device_ids))
     )
     leituras_do_dono = (
-        select(LeituraAmbiental.id)
-        .join(RegistroImagem, LeituraAmbiental.registro_imagem_id == RegistroImagem.id)
-        .where(RegistroImagem.device_id.in_(device_ids))
+        select(LeituraAmbiental.id).where(LeituraAmbiental.device_id.in_(device_ids))
     )
     return or_(
         Alerta.diagnostico_id.in_(diagnosticos_do_dono),

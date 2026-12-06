@@ -8,7 +8,9 @@ diferentes:
 4. /dispositivos lista só os dispositivos do usuário;
 5. PATCH /alertas/{id}/lido em alerta de outro dono responde 404 sem
    alterar o alerta;
-6. o administrador vê tudo.
+6. o administrador vê tudo;
+7. alerta de leitura sem foto (leitura de 15 minutos) chega ao dono e
+   continua invisível para o vizinho.
 """
 
 from datetime import datetime, timezone
@@ -204,3 +206,48 @@ async def test_administrador_enxerga_os_dados_de_todos_os_produtores():
 
     assert {item["device_id"] for item in leituras} == {"pi-da-ana", "pi-do-bento"}
     assert {item["device_id"] for item in dispositivos} == {"pi-da-ana", "pi-do-bento"}
+
+
+async def test_alerta_de_leitura_sem_foto_aparece_so_para_o_dono():
+    """As leituras de 15 minutos chegam sem foto (registro_imagem_id nulo).
+    O alerta gerado por elas tem que chegar ao dono pelo device_id da
+    própria leitura, sem depender de uma captura, e continuar invisível
+    para o vizinho."""
+    ana, bento = await _duas_estufas()
+
+    async with AsyncSession(engine) as sessao:
+        leitura = LeituraAmbiental(
+            device_id="pi-da-ana",
+            registro_imagem_id=None,
+            idempotency_key="leitura-15min-ana",
+            umidade_solo_pct=5.0,
+            criado_em=AGORA,
+        )
+        sessao.add(leitura)
+        await sessao.flush()
+        alerta = Alerta(
+            leitura_id=leitura.id,
+            titulo="Solo seco em pi-da-ana",
+            descricao="x",
+            severidade="alta",
+        )
+        sessao.add(alerta)
+        await sessao.flush()
+        alerta_id = alerta.id
+        await sessao.commit()
+
+    with TestClient(app) as client:
+        da_ana = client.get("/alertas", headers=_cabecalho(ana["token"])).json()
+        do_bento = client.get("/alertas", headers=_cabecalho(bento["token"])).json()
+        marcado_pelo_bento = client.patch(
+            f"/alertas/{alerta_id}/lido", headers=_cabecalho(bento["token"])
+        )
+        marcado_pela_ana = client.patch(
+            f"/alertas/{alerta_id}/lido", headers=_cabecalho(ana["token"])
+        )
+
+    assert "Solo seco em pi-da-ana" in {item["titulo"] for item in da_ana}
+    assert "Solo seco em pi-da-ana" not in {item["titulo"] for item in do_bento}
+    assert marcado_pelo_bento.status_code == 404
+    assert marcado_pela_ana.status_code == 200
+    assert marcado_pela_ana.json()["lido"] is True

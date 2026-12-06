@@ -141,7 +141,7 @@ estão publicadas no Zenodo, sob a licença CC BY 4.0:
 
 | Camada | Testes | Execução |
 |---|---|---|
-| API | 210 | `cd cloud && pytest -q` |
+| API | 211 | `cd cloud && pytest -q` |
 | Dispositivo | 32 (8 exigem Linux) | `python -m pytest edge/tests -q` |
 | Aplicativo | verificação de tipos | `cd app && npx tsc --noEmit` |
 

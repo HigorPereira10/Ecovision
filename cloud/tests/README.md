@@ -1,6 +1,6 @@
 # cloud/tests
 
-Testes automatizados da API (210 testes). Rodam sem Supabase e sem envio
+Testes automatizados da API (211 testes). Rodam sem Supabase e sem envio
 de e-mail: o banco é um SQLite em memória, o Storage é simulado e as
 variáveis de e-mail são esvaziadas em `conftest.py`.
 
@@ -14,7 +14,7 @@ variáveis de e-mail são esvaziadas em `conftest.py`.
 | `test_alertas_ambientais.py` | 9 | Limiares de temperatura e umidade |
 | `test_alertas_dispositivo.py` | 7 | Detecção de dispositivo atrasado ou inativo |
 | `test_alertas.py` | 7 | Listagem e marcação de alertas |
-| `test_escopo.py` | 7 | Filtro por dono em todas as consultas |
+| `test_escopo.py` | 8 | Filtro por dono em todas as consultas |
 | `test_cadastro_e_pareamento.py` | 17 | Cadastro e vínculo de dispositivo por código |
 | `test_email_verificacao.py` | 17 | Confirmação de conta, reenvio de código e recuperação de senha |
 | `test_security.py` | 11 | Hash de senha, tokens e credencial de dispositivo |
